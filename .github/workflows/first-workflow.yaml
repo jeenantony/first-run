@@ -10,7 +10,7 @@ jobs:
      - name: print-hello
        run: echo "Hello World"
      - name: Check github hosted runner information
-       run:
+       run: |
          echo "This is github hosted runner"
          whoami
          pwd
