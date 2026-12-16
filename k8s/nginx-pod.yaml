@@ -7,6 +7,6 @@ metadata:
 spec:
   containers:
     - name: nginx
-      image: nginx:alpine
+      image: nginx:1.30-trixie
       ports:
         - containerPort: 80
