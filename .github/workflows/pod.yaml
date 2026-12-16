@@ -1,0 +1,27 @@
+name: Deploy NGINX Pod to k3d
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure kubeconfig
+        env:
+          KUBE_CONFIG_B64: ${{ secrets.KUBE_CONFIG }}
+        run: |
+          mkdir -p ~/.kube
+          echo "$KUBE_CONFIG_B64" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Deploy NGINX Pod
+        run: |
+          kubectl apply -f k8s/nginx-pod.yaml
+          kubectl wait --for=condition=Ready pod/nginx-pod --timeout=120s
+          kubectl get pod nginx-pod -o wide
