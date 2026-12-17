@@ -3,8 +3,8 @@ on:
   push:
     branches:
       - main
-    paths:
-      - firstrun/k8s/nginx-pod.yaml
+#    paths:
+#      - firstrun/k8s/nginx-pod.yaml
 jobs:
   first-job:
     runs-on: ubuntu-latest
