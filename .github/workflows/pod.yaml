@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - firstrun/k8s/nginx-pod.yaml
   workflow_dispatch:
 
 jobs:
