@@ -3,7 +3,6 @@ name: Deploy NGINX Pod to k3d
 on:
   push:
     branches: [main]
-    paths:
   workflow_dispatch:
 
 jobs:
